@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services | Queen of Tarts</title>
+  <meta name="description" content="Custom orders, events and catering from Queen of Tarts.">
+  <link rel="icon" href="assets/images/q.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;1,400&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html"><img src="assets/images/logo.svg" alt="Queen of Tarts, home" width="726" height="203"></a>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="services.html" aria-current="page">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Sample content: services to be confirmed -->
+  <main class="page" id="main">
+    <div class="page__intro">
+      <h1>Our services</h1>
+      <p>From a single birthday cake to a table full of treats, tell us the occasion and we will help you plan the sweet side of it.</p>
+    </div>
+
+    <section class="split split--photo">
+      <img src="assets/images/boxes.webp" alt="Red Queen of Tarts cake boxes with the crowned Q logo" width="896" height="1200">
+      <div class="split__text">
+        <h2>Custom orders</h2>
+        <p>Choose your bake, your flavours and your finish. Share your ideas and your date, and we will come back to you with options and a quote.</p>
+        <a class="button" href="contact.html">Plan a custom order</a>
+      </div>
+    </section>
+
+    <section class="split split--reverse split--photo">
+      <img src="assets/images/banner-cake.webp" alt="Layered cake covered in fresh berries and dripping red glaze" width="1792" height="1240" loading="lazy">
+      <div class="split__text">
+        <h2>Events</h2>
+        <p>Weddings, birthdays, christenings or a get-together that deserves better biscuits. We can help you choose a selection to suit the day and the number of guests.</p>
+        <a class="button" href="contact.html">Talk about your event</a>
+      </div>
+    </section>
+
+    <section class="split split--photo">
+      <img src="assets/images/pastry-table.webp" alt="Outdoor table with cupcakes, chocolate tarts and small desserts" width="1000" height="1499" loading="lazy">
+      <div class="split__text">
+        <h2>Catering</h2>
+        <p>Mixed platters of tarts, cupcakes and small cakes for offices, meetings and parties. Let us know your numbers and any dietary needs.</p>
+        <a class="button" href="contact.html">Request a catering quote</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Developed by Caio Sampaio</p>
+    <div class="site-footer__legal">
+      <p>&copy; <span data-year>2026</span> Queen of Tarts. All rights reserved.</p>
+      <button class="link-button" type="button" data-manage-cookies>Manage Cookies</button>
+      <button class="link-button" type="button" data-privacy>Privacy Policy</button>
+    </div>
+  </footer>
+
+  <section class="cookie-banner" aria-labelledby="cookie-title" hidden>
+    <h2 id="cookie-title">Cookies</h2>
+    <p>We save your choice on this device. If you accept, our Contact page also loads Google Maps, which may set its own cookies.</p>
+    <div class="cookie-banner__actions">
+      <button class="button" type="button" data-cookie-choice="accepted">Accept</button>
+      <button class="button button--light" type="button" data-cookie-choice="declined">Decline</button>
+    </div>
+  </section>
+
+  <dialog class="privacy" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Privacy Policy</h2>
+    <!-- PLACEHOLDER: Privacy Policy text -->
+    <p>Our Privacy Policy is being prepared and will be published here.</p>
+    <form method="dialog"><button class="button">Close</button></form>
+  </dialog>
+</body>
+</html>
