@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Queen of Tarts</title>
+  <meta name="description" content="Contact Queen of Tarts about special orders, quotes and events.">
+  <link rel="icon" href="assets/images/q.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;1,400&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html"><img src="assets/images/logo.svg" alt="Queen of Tarts, home" width="726" height="203"></a>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="main">
+    <section class="contact" aria-label="Send a request">
+        <div class="contact__text">
+          <h1>Gifts and special occasions</h1>
+          <img src="assets/images/dame-card.webp" alt="Queen playing card: a laughing queen holding a strawberry tart" width="640" height="939" loading="lazy">
+          <p class="contact__lead">Special orders, quotes and bookings, by royal request</p>
+        </div>
+        <form class="form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="d79dbfca-c6c7-472a-b6c0-dfc060ff43b6">
+          <h2 class="form__title wide">Made to order, <span class="accent">just for you</span></h2>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone (optional)</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="order-type">Type of request</label>
+            <select id="order-type" name="order-type" required>
+              <option value="">Please choose</option>
+              <option>Custom Order</option>
+              <option>Quote</option>
+              <option>Event</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field wide">
+            <label for="date">Preferred date</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+          <div class="field wide">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="3" required></textarea>
+          </div>
+          <button class="button" type="submit">Send request</button>
+          <p class="form__status wide" role="status"></p>
+        </form>
+    </section>
+
+    <section class="visit" aria-label="Visit us">
+      <div class="visit__details">
+        <div>
+          <h2>Address</h2>
+          <address>Docklands, Dublin</address>
+          <a href="https://maps.app.goo.gl/yeLpqnFqEEZNa2k49" target="_blank" rel="noopener">Open in Google Maps<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+        <div>
+          <h2>Opening hours</h2>
+          <p>Every day, 7am to 6pm</p>
+        </div>
+      </div>
+      <!-- The map loads only after cookies are accepted (see main.js) -->
+      <div class="map" data-map="https://maps.google.com/maps?q=53.345089,-6.237327&amp;z=16&amp;output=embed">
+        <p>The map is provided by Google and may set cookies.</p>
+        <button class="button" type="button" data-cookie-choice="accepted">Accept cookies and show map</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Developed by Caio Sampaio</p>
+    <div class="site-footer__legal">
+      <p>&copy; <span data-year>2026</span> Queen of Tarts. All rights reserved.</p>
+      <button class="link-button" type="button" data-manage-cookies>Manage Cookies</button>
+      <button class="link-button" type="button" data-privacy>Privacy Policy</button>
+    </div>
+  </footer>
+
+  <section class="cookie-banner" aria-labelledby="cookie-title" hidden>
+    <h2 id="cookie-title">Cookies</h2>
+    <p>We save your choice on this device. If you accept, our Contact page also loads Google Maps, which may set its own cookies.</p>
+    <div class="cookie-banner__actions">
+      <button class="button" type="button" data-cookie-choice="accepted">Accept</button>
+      <button class="button button--light" type="button" data-cookie-choice="declined">Decline</button>
+    </div>
+  </section>
+
+  <dialog class="privacy" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Privacy Policy</h2>
+    <!-- PLACEHOLDER: Privacy Policy text -->
+    <p>Our Privacy Policy is being prepared and will be published here.</p>
+    <form method="dialog"><button class="button">Close</button></form>
+  </dialog>
+</body>
+</html>
