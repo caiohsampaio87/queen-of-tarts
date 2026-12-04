@@ -62,7 +62,7 @@ The site is published by Cloudflare Pages, connected to this repository. Every p
 
 **Stacked cards (Home).**
 - From 900px wide, the Home cards pin with CSS `position: sticky` and slide over each other.
-- `main.js` only adds a small tilt and scale while scrolling.
+- The small tilt and shrink while scrolling are CSS scroll-driven animations. `main.js` only works out where each card pins, once on load and again when the window is resized, and passes it to the CSS. Browsers without scroll-driven animations show the cards stacking without the tilt.
 - The effect is switched off on smaller screens and for visitors who ask their system to reduce motion.
 
 **Request form.**

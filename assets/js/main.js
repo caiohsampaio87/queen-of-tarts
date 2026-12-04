@@ -154,27 +154,13 @@
   /* Privacy dialog */
   $('[data-privacy]').addEventListener('click', () => $('.privacy').showModal());
 
-  /* Stacked cards: CSS sticky does the pinning, this only adds a small tilt and scale */
+  /* Stacked cards: CSS sticky pins them and CSS scroll timelines tilt and shrink them.
+     This only works out where each layer pins */
   const stack = $('.stack');
   if (stack) {
     const layers = $$('.hero, .card, .banner', stack);
     const enabled = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
-    const clamp = (n) => Math.min(1, Math.max(0, n));
     let starts = []; // scroll position at which each layer pins
-    let queued = false;
-
-    const draw = () => {
-      queued = false;
-      if (!enabled.matches) return;
-      // 0 = still below the screen, 1 = in place
-      const progress = starts.map((start) => clamp(1 - (start - scrollY) / innerHeight));
-      layers.forEach((layer, i) => {
-        const covered = progress[i + 1] ?? 0;
-        const tilt = (1 - progress[i]) * (i % 2 ? 2 : -2);
-        layer.style.setProperty('--tilt', `${tilt.toFixed(3)}deg`);
-        layer.style.setProperty('--scale', (1 - covered * 0.04).toFixed(4));
-      });
-    };
 
     const measure = () => {
       stack.classList.toggle('is-stacked', enabled.matches);
@@ -189,15 +175,13 @@
         top += layer.offsetHeight;
         return start;
       });
-      draw();
+      // Where the CSS tilt and shrink end (see style.css)
+      layers.forEach((layer, i) => {
+        layer.style.setProperty('--pin', `${starts[i]}px`);
+        layer.style.setProperty('--pin-next', `${starts[i + 1] ?? starts[i]}px`);
+      });
     };
 
-    addEventListener('scroll', () => {
-      if (!queued) {
-        queued = true;
-        requestAnimationFrame(draw);
-      }
-    }, { passive: true });
     // Also fires on window resizes: the hero and cards are sized from the viewport
     new ResizeObserver(measure).observe(stack);
     enabled.addEventListener('change', measure);
