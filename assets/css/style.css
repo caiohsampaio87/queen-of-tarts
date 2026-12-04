@@ -330,9 +330,21 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
   .split--reverse > img { order: 2; }
   .visit { grid-template-columns: 1fr 2fr; gap: 48px; }
 
-  /* Stacking: main.js adds .is-stacked and sets --stick, --tilt and --scale */
+  /* Stacking: main.js adds .is-stacked and sets, on each card, --stick (how far from the top it pins),
+     --pin (scroll position at which it pins) and --pin-next (the same for the layer after it) */
   .is-stacked .hero, .is-stacked .card { position: sticky; top: var(--stick, 0); }
-  .is-stacked .card__face { transform: rotate(var(--tilt, 0deg)) scale(var(--scale, 1)); transform-origin: 50% 0; }
+  /* A card straightens over the last screen of scrolling before it pins,
+     then shrinks a little over the screen in which the next layer covers it */
+  .is-stacked .card__face {
+    --tilt: 2deg;
+    transform-origin: 50% 0;
+    animation: tilt linear both, shrink linear both;
+    animation-timeline: scroll(root);
+    animation-range: calc(var(--pin) - 100vh) var(--pin), calc(var(--pin-next) - 100vh) var(--pin-next);
+  }
+  .is-stacked > :nth-child(odd) .card__face { --tilt: -2deg; }
+  @keyframes tilt { from { rotate: var(--tilt); } to { rotate: 0deg; } }
+  @keyframes shrink { from { scale: 1; } to { scale: .96; } }
 }
 
 @media (min-width: 900px) and (max-width: 1199px) {
@@ -343,6 +355,11 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
 @media (min-width: 1200px) {
   .contact__lead { max-width: none; white-space: nowrap; }
   .banner__text h2 { white-space: nowrap; }
+  /* Cup and text as one centred block. The extra left padding is about how far the bubbles
+     stick out left of the cup, so cup, bubbles and text together sit in the middle */
+  .banner { grid-template-columns: auto auto; justify-content: center; column-gap: clamp(64px, 6vw, 120px); padding-left: calc(var(--gutter) + 120px); }
+  .banner__media { margin-right: 0; }
+  .banner__text { max-width: 31.25rem; padding-left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
