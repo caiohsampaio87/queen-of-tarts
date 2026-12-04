@@ -6,9 +6,18 @@
   <title>Products | Queen of Tarts</title>
   <meta name="description" content="Browse cakes, tarts, cupcakes and éclairs from Queen of Tarts.">
   <link rel="icon" href="assets/images/q.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;family=Yeseva+One&amp;display=swap">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#b51b28">
+  <!-- Link previews. PLACEHOLDER: once the site has its domain, make og:image a full URL (https://...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Queen of Tarts">
+  <meta property="og:title" content="Products | Queen of Tarts">
+  <meta property="og:description" content="Browse cakes, tarts, cupcakes and éclairs from Queen of Tarts.">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <meta property="og:image:alt" content="The red Queen of Tarts shopfront in Docklands, Dublin">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/yeseva-one-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
 </head>
@@ -109,7 +118,6 @@
     <section class="category" id="eclairs" aria-labelledby="eclairs-title">
       <h2 id="eclairs-title">Éclairs</h2>
       <p>Light choux, a smooth filling and a glossy top. One is elegant. Two is perfectly understandable.</p>
-      <!-- PLACEHOLDER: éclair photos -->
       <ul class="catalogue">
         <li>
           <img src="assets/images/eclair-chocolate.webp" alt="Chocolate-glazed éclair with gold leaf and cocoa nibs on a black cake stand" width="640" height="960" loading="lazy">
@@ -120,11 +128,11 @@
           <h3>Gold Leaf Chocolate Éclair</h3>
         </li>
         <li>
-          <img src="assets/images/eclair-selection.webp" alt="Pistachio, raspberry, mango, violet and chocolate éclairs on a stone plate" width="900" height="988" loading="lazy">
+          <img src="assets/images/eclair-selection.webp" srcset="assets/images/eclair-selection-640.webp 640w, assets/images/eclair-selection.webp 900w" sizes="(min-width: 900px) 25vw, 45vw" alt="Pistachio, raspberry, mango, violet and chocolate éclairs on a stone plate" width="900" height="988" loading="lazy">
           <h3>Éclair Selection</h3>
         </li>
         <li>
-          <img src="assets/images/eclair-trio.webp" alt="Lemon, matcha and blackcurrant éclairs stacked on a wooden board with berries" width="900" height="984" loading="lazy">
+          <img src="assets/images/eclair-trio.webp" srcset="assets/images/eclair-trio-640.webp 640w, assets/images/eclair-trio.webp 900w" sizes="(min-width: 900px) 25vw, 45vw" alt="Lemon, matcha and blackcurrant éclairs stacked on a wooden board with berries" width="900" height="984" loading="lazy">
           <h3>Lemon, Matcha &amp; Blackcurrant Éclairs</h3>
         </li>
       </ul>
