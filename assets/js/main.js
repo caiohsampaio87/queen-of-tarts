@@ -25,7 +25,11 @@
   const hero = $('.hero');
   if (hero) {
     const header = $('.site-header');
-    const setHeader = () => header.classList.toggle('is-over-video', scrollY < hero.offsetHeight - header.offsetHeight);
+    const setHeader = () => {
+      const over = scrollY < hero.offsetHeight - header.offsetHeight;
+      header.classList.toggle('is-over-video', over);
+      hero.classList.toggle('is-covered', !over); // hides the pause button peeking beside the cards
+    };
     addEventListener('scroll', setHeader, { passive: true });
     addEventListener('resize', setHeader);
     setHeader();
