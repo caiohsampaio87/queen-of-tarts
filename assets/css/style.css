@@ -285,7 +285,10 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
 }
 
 @media (min-width: 900px) {
-  :root { --header: 84px; }
+  :root {
+    --header: 84px;
+    --card-inset: calc(var(--gutter) + 4.5vw); /* Home cards about 5% in from each side of the page */
+  }
   .narrow-only { display: none; }
   .logo img { height: 60px; }
   .menu-toggle { display: none; }
@@ -294,10 +297,13 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
 
   /* Fill the screen on laptops, but not on tall portrait tablets */
   .card__face { min-height: min(calc(100vh - var(--header) - 48px), 62vw); padding-block: 28px; }
-  /* Home cards a little narrower than the page, about 5% in from each side */
-  .card { padding-inline: calc(var(--gutter) + 4.5vw); }
+  .card { padding-inline: var(--card-inset); }
+  /* Header and the Rise to the top button line up with the cards' edges */
+  .site-header__inner { padding-inline: var(--card-inset); }
+  .banner__top { left: var(--card-inset); }
   /* Photo about as tall as the text beside it */
   .intro { grid-template-columns: minmax(0, 720px) minmax(0, 400px); gap: clamp(16px, 2.5vw, 40px); }
+  .intro > img { width: 100%; } /* the whole column, not the tablet's 560px */
   .split--bio { grid-template-columns: 5fr 6fr; }
   .split--bio > img { position: sticky; top: calc(var(--header) + 32px); }
   .intro.card__face { min-height: min(calc((100vh - var(--header)) * .72), 48vw); }
