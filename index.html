@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/images/q.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;1,400&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;family=Yeseva+One&amp;display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
 </head>
@@ -36,7 +36,8 @@
   <main class="stack" id="main">
     <section class="hero" aria-label="Welcome">
       <h1 class="visually-hidden">Queen of Tarts, an Irish café</h1>
-      <video autoplay muted loop playsinline poster="assets/images/hero-poster.webp" aria-label="The red Queen of Tarts shopfront, moving closer to a window full of cakes">
+      <video autoplay muted loop playsinline poster="assets/images/hero-poster.webp" aria-label="The red Queen of Tarts shopfront, then a berry mille-feuille dusted with icing sugar">
+        <source src="assets/images/hero-mobile.mp4" type="video/mp4" media="(max-aspect-ratio: 3/4)">
         <source src="assets/images/hero.mp4" type="video/mp4">
       </video>
       <button class="hero__pause" type="button">Pause video</button>
@@ -44,11 +45,11 @@
 
     <section class="card" aria-labelledby="intro-title">
       <div class="card__face intro">
-        <img src="assets/images/facade.webp" alt="Red Queen of Tarts shopfront with cream awnings, a wooden bench and a window full of cakes" width="1600" height="1195" loading="lazy">
+        <img src="assets/images/fruit-tart.webp" alt="Fresh fruit tart with berries, kiwi and mango on a white plate" width="1400" height="778" loading="lazy">
         <div class="intro__text">
-          <h2 id="intro-title">A little royal treatment, <em>every day</em></h2>
-          <svg class="ornament" viewBox="0 0 190 34" aria-hidden="true"><path d="M8 12h40c12 0 16-8 26-8 12 0 12 15 0 15-12 0-14-15-28-11M182 12h-40c-12 0-16-8-26-8-12 0-12 15 0 15 12 0 14-15 28-11M74 19c12 0 15-13 21-13s9 13 21 13M95 6c-14 14-9 26 0 26s14-12 0-26"/><circle cx="4" cy="12" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="186" cy="12" r="2.5"/><circle cx="178" cy="12" r="2.5"/></svg>
-          <p>Welcome to our Irish café, where the treats are good enough to save your neck. One bite and even the Queen of Hearts forgets to shout “Off with their heads!” Pull up a chair, pour the tea and keep your head. You will need it for dessert.</p>
+          <h2 id="intro-title">The Queen of Hearts <span class="accent">loses her head over our tarts.</span> Everyone else keeps theirs.</h2>
+          <span class="ornament" aria-hidden="true"></span>
+          <p>Irish café, quietly regal. Coffee poured; composure always.</p>
           <a class="button" href="about.html" aria-label="Find out more about us">Find out more</a>
         </div>
       </div>
@@ -65,7 +66,7 @@
               <span class="strip__label">Cakes</span>
             </button>
             <button type="button" role="tab" id="tab-tarts" aria-controls="panel-tarts" aria-selected="false" tabindex="-1" aria-label="Tarts">
-              <img src="assets/images/tart-passion-fruit.webp" alt="" width="640" height="962" loading="lazy">
+              <img src="assets/images/cake-millefeuille.webp" alt="" width="640" height="1024" loading="lazy">
               <span class="strip__label">Tarts</span>
             </button>
             <button type="button" role="tab" id="tab-cupcakes" aria-controls="panel-cupcakes" aria-selected="false" tabindex="-1" aria-label="Cupcakes">
@@ -73,7 +74,7 @@
               <span class="strip__label">Cupcakes</span>
             </button>
             <button type="button" role="tab" id="tab-eclairs" aria-controls="panel-eclairs" aria-selected="false" tabindex="-1" aria-label="Éclairs">
-              <img src="assets/images/eclair-chocolate.webp" alt="" width="640" height="960" loading="lazy">
+              <img src="assets/images/eclair-selection.webp" alt="" width="900" height="988" loading="lazy">
               <span class="strip__label">Éclairs</span>
             </button>
           </div>
@@ -101,7 +102,7 @@
     <section class="card" aria-label="Contact">
       <div class="card__face contact">
         <div class="contact__text">
-          <img src="assets/images/dame-card.webp" alt="Queen playing card: a laughing queen holding a strawberry tart" width="640" height="939" loading="lazy">
+          <img src="assets/images/dame-card.webp" alt="Queen playing card: a laughing queen holding a strawberry tart" width="640" height="919" loading="lazy">
           <h2>Gifts and special occasions</h2>
           <p class="contact__lead">Special orders, quotes and bookings, by royal request</p>
         </div>
@@ -144,15 +145,46 @@
       </div>
     </section>
 
-    <section class="banner" aria-label="Follow us">
-      <img src="assets/images/banner-table.webp" alt="Outdoor table with frosted cupcakes, chocolate tarts and fresh fruit" width="1686" height="1160" loading="lazy">
-      <button class="button button--light banner__top" type="button"><span aria-hidden="true">^ </span>Rise to the top</button>
-      <!-- PLACEHOLDER: social URLs. Put the real URL in href, then remove data-placeholder and title. -->
-      <ul class="bubbles">
+    <section class="card" aria-labelledby="counter-title">
+      <div class="card__face showcase pattern">
+        <div class="showcase__inner">
+          <div class="showcase__box">
+            <h2 id="counter-title">At the Queen’s counter</h2>
+            <div class="frames">
+              <figure>
+                <img src="assets/images/espresso.webp" alt="Espresso pouring into a white cup with the red crowned Q" width="896" height="1200" loading="lazy">
+                <figcaption class="strip__label">Hot drinks</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/images/pain-au-chocolat.webp" alt="Pain aux raisins and pain au chocolat on a wooden board" width="896" height="984" loading="lazy">
+                <figcaption class="strip__label">Pastries</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/images/boxes.webp" alt="Red Queen of Tarts cake boxes with the crowned Q logo" width="896" height="1200" loading="lazy">
+                <figcaption class="strip__label">Boxes to take away</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="banner" aria-labelledby="social-title">
+      <button class="button button--ghost banner__top" type="button"><span aria-hidden="true">^ </span>Rise to the top</button>
+      <div class="banner__text">
+        <h2 id="social-title"><span class="accent">Pop in and say hello!</span></h2>
+        <p>Follow along for fresh-from-the-oven news, sneak peeks and the odd royal decree. We will keep the kettle on for you.</p>
+        <a class="button" href="contact.html">Find us</a>
+      </div>
+      <div class="banner__media">
+        <img src="assets/images/coffee-cup.webp" alt="Takeaway coffee with a red Queen of Tarts sleeve beside a heart-shaped jam biscuit" width="896" height="1200" loading="lazy">
+        <!-- PLACEHOLDER: social URLs. Put the real URL in href, then remove data-placeholder and title. -->
+        <ul class="bubbles">
         <li><a class="bubble" href="#" data-placeholder title="Link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 1h10a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6Zm0 2a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4H7Zm5 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><circle cx="18" cy="6" r="1.4"/></svg>Instagram</a></li>
         <li><a class="bubble" href="#" data-placeholder title="Link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a></li>
         <li><a class="bubble" href="#" data-placeholder title="Link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 23v-9.5h3.200l.5-3.800h-3.700V7.300c0-1.100.3-1.800 1.900-1.800h2V2.100C17 2 15.900 2 14.500 2c-2.900 0-4.900 1.800-4.900 5v2.700H6.300v3.800h3.300V23z"/></svg>Facebook</a></li>
-      </ul>
+        </ul>
+      </div>
     </section>
   </main>
 

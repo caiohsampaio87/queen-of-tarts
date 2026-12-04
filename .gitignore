@@ -1,13 +1,1 @@
 .DS_Store
-Claude outputs/
-
-# Source artwork: kept locally, not used by the site
-/Q.svg
-/logo.svg
-/texture.pdf
-/assets/images/*
-!/assets/images/*.webp
-/assets/images/dame.webp
-!/assets/images/hero.mp4
-!/assets/images/logo.svg
-!/assets/images/q.svg
