@@ -48,17 +48,10 @@
   if (video) {
     const pause = $('.hero__pause');
     const sync = () => { pause.textContent = video.paused ? 'Play video' : 'Pause video'; };
-    const applyMotion = () => {
-      if (reducedMotion.matches) {
-        video.autoplay = false;
-        video.pause();
-      }
-    };
     video.addEventListener('play', sync);
     video.addEventListener('pause', sync);
     pause.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
-    reducedMotion.addEventListener('change', applyMotion);
-    applyMotion();
+    if (reducedMotion.matches) video.pause();
     sync();
   }
 
@@ -97,9 +90,7 @@
   /* Request form, sent through Web3Forms without leaving the page */
   const form = $('.form');
   if (form) {
-    const now = new Date();
-    const pad = (n) => String(n).padStart(2, '0');
-    form.elements.date.min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    form.elements.date.min = new Date().toLocaleDateString('en-CA'); // today, as YYYY-MM-DD
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const status = $('.form__status', form);
@@ -161,8 +152,7 @@
   });
 
   /* Privacy dialog */
-  const privacy = $('.privacy');
-  $('[data-privacy]').addEventListener('click', () => privacy.showModal());
+  $('[data-privacy]').addEventListener('click', () => $('.privacy').showModal());
 
   /* Stacked cards: CSS sticky does the pinning, this only adds a small tilt and scale */
   const stack = $('.stack');
@@ -170,14 +160,14 @@
     const layers = $$('.hero, .card, .banner', stack);
     const enabled = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
     const clamp = (n) => Math.min(1, Math.max(0, n));
-    let metrics = [];
+    let starts = []; // scroll position at which each layer pins
     let queued = false;
 
     const draw = () => {
       queued = false;
       if (!enabled.matches) return;
       // 0 = still below the screen, 1 = in place
-      const progress = metrics.map(({ start }) => clamp(1 - (start - scrollY) / innerHeight));
+      const progress = starts.map((start) => clamp(1 - (start - scrollY) / innerHeight));
       layers.forEach((layer, i) => {
         const covered = progress[i + 1] ?? 0;
         const tilt = (1 - progress[i]) * (i % 2 ? 2 : -2);
@@ -190,15 +180,14 @@
       stack.classList.toggle('is-stacked', enabled.matches);
       const header = $('.site-header').offsetHeight;
       let top = stack.offsetTop;
-      metrics = layers.map((layer) => {
-        const height = layer.offsetHeight;
+      starts = layers.map((layer) => {
         // Cards taller than the window pin by their bottom edge, so nothing is unreachable
-        const stick = Math.min(header, innerHeight - height);
+        const stick = Math.min(header, innerHeight - layer.offsetHeight);
         layer.style.setProperty('--stick', `${stick}px`);
         top += parseFloat(getComputedStyle(layer).marginTop);
         const start = top - stick;
-        top += height;
-        return { start };
+        top += layer.offsetHeight;
+        return start;
       });
       draw();
     };
@@ -221,7 +210,7 @@
       requestAnimationFrame(() => {
         const box = event.target.getBoundingClientRect();
         const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
-        if (index >= 0 && !layers[index].contains(hit)) scrollTo({ top: metrics[index].start, behavior: 'auto' });
+        if (index >= 0 && !layers[index].contains(hit)) scrollTo({ top: starts[index], behavior: 'auto' });
       });
     });
   }
