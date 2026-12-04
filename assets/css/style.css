@@ -9,6 +9,7 @@
   --wine: #6f0b13;
   --cream: #ffebd6;
   --beige: #f3dcc0; /* darker beige, Events box */
+  --beige-dark: #c9a57a; /* title rules on the red cards */
   --grey: #c4c4c4;
   --white: #fff;
   --ink: #222; /* neutral, running text only */
@@ -16,7 +17,8 @@
   --gutter: clamp(16px, 4vw, 48px);
   --radius: 24px;
   --glow: radial-gradient(ellipse 85% 110% at 55% 60%, var(--white) 25%, var(--cream) 110%);
-  --shadow: 0 -6px 30px rgb(111 11 19 / .16);
+  /* Short, dark drop shadow towards the bottom right */
+  --shadow: 6px 8px 12px rgb(40 0 4 / .3);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -91,6 +93,7 @@ button { cursor: pointer; }
 /* Shade that keeps the white menu readable */
 .hero::after { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--header) * 1.7); background: linear-gradient(rgb(111 11 19 / .85), rgb(111 11 19 / .65) 50%, transparent); pointer-events: none; }
 .hero video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.is-covered .hero__pause { visibility: hidden; }
 .hero__pause { position: absolute; right: calc(var(--gutter) + 24px); bottom: 64px; padding: 6px 18px; border: 0; border-radius: 999px; background: var(--white); color: var(--wine); font-size: .9375rem; }
 
 /* Home: cards */
@@ -105,9 +108,9 @@ button { cursor: pointer; }
   margin-inline: auto;
   mix-blend-mode: multiply;
   /* Soft edges, so the photo melts into the card */
-  -webkit-mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
   -webkit-mask-composite: source-in;
-  mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
   mask-composite: intersect;
 }
 .intro__text { display: grid; gap: 18px; justify-items: center; text-align: center; }
@@ -117,10 +120,12 @@ button { cursor: pointer; }
 
 /* Home: products */
 .showcase { display: grid; align-content: center; }
+/* Red cards: same red rim around the beige box on every side */
+.showcase.card__face { padding: 20px; }
 .showcase__inner { display: grid; gap: 20px; }
 /* "Products ______": the rule runs from the word to the edge, on its baseline */
 .showcase h2 { display: flex; align-items: baseline; gap: 12px; font-size: 1.75rem; line-height: 1; }
-.showcase h2::after { content: ""; flex: 1; border-bottom: 2px solid var(--wine); }
+.showcase h2::after { content: ""; flex: 1; border-bottom: 2px solid var(--beige-dark); }
 .showcase__box { display: grid; gap: 16px; padding: clamp(12px, 1.6vw, 20px); padding-top: clamp(20px, 2.6vw, 32px); border-radius: 18px; background: var(--cream); box-shadow: 0 4px 10px rgb(111 11 19 / .35); }
 .showcase__copy { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .showcase__copy p { font-size: 1rem; }
@@ -149,7 +154,7 @@ button { cursor: pointer; }
 .accent { color: var(--red); }
 .contact__text h1, .contact__text h2 { font-size: 1.375rem; }
 .contact__lead { max-width: 30ch; color: var(--wine); font-size: .9375rem; line-height: 1.4; }
-.contact__text img { width: auto; height: 300px; margin-block: 8px 12px; }
+.contact__text img { width: auto; height: 360px; margin-block: 8px 12px; }
 .form { display: grid; gap: 14px; }
 .field { display: grid; gap: 4px; min-width: 0; }
 .field label { color: var(--wine); font-size: .9375rem; font-weight: 500; }
@@ -165,11 +170,21 @@ button { cursor: pointer; }
 .banner__top { position: absolute; top: 24px; left: var(--gutter); }
 .button--ghost { background: transparent; border-color: var(--wine); color: var(--wine); }
 .button--ghost:hover, .button--ghost:active { background: transparent; border-color: var(--red); color: var(--red); }
+/* "Find us": outlined like "Rise to the top", fills like the social bubbles on hover */
+.banner__text .button--ghost:hover, .banner__text .button--ghost:active { background: var(--wine); border-color: var(--wine); color: var(--white); }
 .banner__text { display: grid; gap: 12px; justify-items: center; max-width: 34rem; }
 .banner__text .button { margin-top: 20px; }
 .banner__text h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); }
-.banner__media { position: relative; width: min(220px, 56vw); margin-block: 96px 16px; }
-.banner__media > img { width: 100%; mix-blend-mode: multiply; -webkit-mask: radial-gradient(closest-side, #000 72%, transparent); mask: radial-gradient(closest-side, #000 72%, transparent); }
+.banner__media { position: relative; width: min(264px, 66vw); margin-block: 96px 16px; }
+.banner__media > img {
+  width: 100%;
+  mix-blend-mode: multiply;
+  /* Tight crop: only the floor pattern fades out, at the bottom and sides */
+  -webkit-mask: linear-gradient(#000 72%, transparent 98%), linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(#000 72%, transparent 98%), linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-composite: intersect;
+}
 .bubbles { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
 .bubbles li { position: absolute; pointer-events: auto; }
 /* Tails point at the cup */
@@ -197,10 +212,13 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
 .cookie-banner h2 { font-size: 1.125rem; }
 .cookie-banner__actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .cookie-banner .button { padding: 8px 22px; }
-.privacy { width: min(560px, calc(100% - 32px)); padding: 28px; border: 0; border-radius: var(--radius); color: var(--ink); }
+.privacy { width: min(560px, calc(100% - 32px)); max-height: calc(100vh - 32px); overflow: auto; padding: 28px; border: 0; border-radius: var(--radius); color: var(--ink); }
 .privacy::backdrop { background: rgb(111 11 19 / .6); }
-.privacy h2 { margin-bottom: 12px; font-size: 1.5rem; }
-.privacy p { margin-bottom: 20px; }
+.privacy h2 { margin-bottom: 4px; font-size: 1.5rem; }
+.privacy p { margin-bottom: 16px; font-size: .9375rem; }
+.privacy strong { color: var(--wine); }
+.privacy__updated { color: var(--wine); font-size: .8125rem !important; }
+.privacy form { position: sticky; bottom: 0; padding-top: 4px; background: var(--white); }
 
 /* Inner pages */
 .page { display: grid; gap: clamp(48px, 7vw, 88px); max-width: 1240px; margin-inline: auto; padding: clamp(36px, 6vw, 72px) var(--gutter) clamp(56px, 8vw, 96px); }
@@ -210,6 +228,7 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
 .catalogue { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; margin: 0; padding: 0; list-style: none; }
 .catalogue img { width: 100%; aspect-ratio: 4 / 5; margin-bottom: 12px; border-radius: 16px; object-fit: cover; }
 .catalogue h3 { font-size: 1.0625rem; }
+.catalogue p { margin-top: 6px; max-width: 36ch; font-size: .9375rem; line-height: 1.5; }
 .split { display: grid; gap: 24px; align-items: center; }
 .split > img { width: 100%; border-radius: var(--radius); object-fit: cover; }
 .split--photo > img { aspect-ratio: 4 / 3; }
@@ -240,7 +259,7 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
   .contact__text { order: 2; grid-template-columns: auto auto; grid-template-areas: "title img" "lead img"; align-content: center; column-gap: 20px; row-gap: 6px; }
   .contact__text h1, .contact__text h2 { grid-area: title; align-self: end; }
   .contact__lead { grid-area: lead; align-self: start; max-width: 16ch; }
-  .contact__text img { grid-area: img; height: 200px; margin: 0; }
+  .contact__text img { grid-area: img; height: 240px; margin: 0; }
   /* About: centred, text justified */
   .split--bio { justify-items: center; text-align: center; }
   .split--bio .split__text { justify-items: center; }
@@ -248,16 +267,10 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
   .wide-only { display: none; }
   /* Home form: more room from the card edges */
   .home .contact.card__face { padding-inline: 40px; }
-  .showcase__copy .button { align-self: flex-end; }
+  .showcase__copy .button { align-self: center; }
   /* Final banner: cup first, then the message */
   .banner__media { order: -1; }
   .banner__text { margin-top: 8px; }
-}
-
-@media (min-width: 360px) and (max-width: 599px) {
-  /* Keep "Irish café, quietly regal..." on one line */
-  .intro.card__face { padding-inline: 12px; }
-  .intro__text p { max-width: none; white-space: nowrap; font-size: calc((100vw - 56px) * .0386); }
 }
 
 @media (min-width: 600px) {
@@ -265,6 +278,13 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
   .frames img { aspect-ratio: 3 / 4; }
   .form { grid-template-columns: 1fr 1fr; }
   .form .wide { grid-column: 1 / -1; }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  /* Contact, tablets: address, hours and phone side by side, map below */
+  .visit__details { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .visit__details > :nth-child(2) { text-align: center; }
+  .visit__details > :nth-child(3) { text-align: right; }
 }
 
 @media (min-width: 900px) {
@@ -276,25 +296,35 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
   .site-nav ul { display: flex; gap: clamp(20px, 3vw, 40px); padding: 0; }
 
   .card__face { min-height: calc(100vh - var(--header) - 48px); }
-  .intro { grid-template-columns: minmax(0, 860px) minmax(0, 400px); gap: 8px; }
+  /* Home cards a little narrower than the page, about 5% in from each side */
+  .card { padding-inline: calc(var(--gutter) + 4.5vw); }
+  /* Photo about as tall as the text beside it */
+  .intro { grid-template-columns: minmax(0, 720px) minmax(0, 400px); gap: clamp(16px, 2.5vw, 40px); }
   .intro > img { width: 100%; max-width: none; }
   .split--bio { grid-template-columns: 5fr 6fr; }
   .split--bio > img { position: sticky; top: calc(var(--header) + 32px); }
-  .intro.card__face { padding-block: 28px; }
+  .intro.card__face { min-height: calc((100vh - var(--header)) * .72); padding-block: 28px; }
   .frames { gap: 20px; }
   .intro__text { justify-items: start; text-align: left; }
   .showcase__copy { flex-direction: row; align-items: center; justify-content: flex-end; gap: 24px; text-align: right; }
-  .showcase.card__face { padding-block: 28px; }
+  /* Red cards hug the beige box: same rim on every side */
+  .showcase.card__face { min-height: 0; padding: clamp(24px, 3vw, 44px); }
   /* Strip height follows the window so the whole card fits on screen */
-  .showcase__inner { width: min(100%, calc(2.5 * clamp(280px, 100vh - var(--header) - 330px, 620px) + 60px)); margin-inline: auto; }
+  .showcase__box > * { width: min(100%, calc(2.5 * clamp(280px, 100vh - var(--header) - 330px, 620px) + 20px)); justify-self: center; }
   .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
   .contact { grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
   .contact.card__face { padding-block: 28px; }
-  .contact__text img { height: clamp(260px, calc(100vh - var(--header) - 400px), 420px); }
+  .contact__text img { height: clamp(312px, calc((100vh - var(--header) - 400px) * 1.2), 504px); }
   /* Cup on the left, message on the right */
-  .banner { grid-template-columns: 1fr 1fr; grid-template-areas: "media text"; align-items: center; padding-block: 64px 32px; text-align: left; }
+  .banner { grid-template-columns: 1fr 1fr; grid-template-areas: "media text"; align-items: center; padding-block: 64px 24px; text-align: left; }
   .banner__text { grid-area: text; justify-self: start; justify-items: start; padding-left: 24px; }
-  .banner__media { grid-area: media; justify-self: end; width: min(280px, 20vw, 40vh); margin: 96px 120px 24px 0; }
+  /* Cup as large as the screen allows, with room on its left for the Instagram bubble */
+  .banner__media { grid-area: media; justify-self: end; width: min(380px, 28vw, 54vh); margin: 8px clamp(40px, calc(50vw - 210px - min(380px, 28vw, 54vh)), 160px) 0 0; }
+  /* Bubbles beside the cup's lid and sleeve, none over the text */
+  .bubbles li:nth-child(1) { right: 92%; bottom: 34%; }
+  .bubbles li:nth-child(2) { left: auto; right: 86%; bottom: 76%; transform: none; }
+  .bubbles li:nth-child(3) { left: 72%; bottom: 72%; }
+  li:nth-child(2) > .bubble::after { left: auto; right: 20px; border-width: 18px 0 0 18px; }
   .bubble { padding: 12px 20px; }
   .site-footer { display: flex; align-items: center; justify-content: space-between; text-align: left; }
 
@@ -308,14 +338,14 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
   .is-stacked .card__face { transform: rotate(var(--tilt, 0deg)) scale(var(--scale, 1)); transform-origin: 50% 0; }
 }
 
+@media (min-width: 900px) and (max-width: 1199px) {
+  .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 330px); }
+  .bubbles li:nth-child(3) { left: 58%; bottom: 80%; }
+}
+
 @media (min-width: 1200px) {
   .contact__lead { max-width: none; white-space: nowrap; }
   .banner__text h2 { white-space: nowrap; }
-  /* Wide screens: bubbles well apart, tails still pointing at the cup */
-  .banner__media { margin-right: 200px; }
-  .bubbles li:nth-child(1) { right: 104%; bottom: 46%; }
-  .bubbles li:nth-child(2) { left: 40%; bottom: 108%; }
-  .bubbles li:nth-child(3) { left: 96%; bottom: 72%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
