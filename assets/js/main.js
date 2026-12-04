@@ -205,8 +205,8 @@
         requestAnimationFrame(draw);
       }
     }, { passive: true });
+    // Also fires on window resizes: the hero and cards are sized from the viewport
     new ResizeObserver(measure).observe(stack);
-    addEventListener('resize', measure);
     enabled.addEventListener('change', measure);
     measure();
 
