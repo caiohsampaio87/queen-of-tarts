@@ -245,6 +245,10 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
   .split--bio { justify-items: center; text-align: center; }
   .split--bio .split__text { justify-items: center; }
   .split--bio .split__text p { text-align: justify; hyphens: auto; }
+  .wide-only { display: none; }
+  /* Home form: more room from the card edges */
+  .home .contact.card__face { padding-inline: 40px; }
+  .showcase__copy .button { align-self: flex-end; }
   /* Final banner: cup first, then the message */
   .banner__media { order: -1; }
   .banner__text { margin-top: 8px; }
@@ -265,6 +269,7 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
 
 @media (min-width: 900px) {
   :root { --header: 84px; }
+  .narrow-only { display: none; }
   .logo img { height: 60px; }
   .menu-toggle { display: none; }
   .site-nav { position: static; display: block; border: 0; background: none; }
