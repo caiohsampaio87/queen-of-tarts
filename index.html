@@ -6,9 +6,18 @@
   <title>Queen of Tarts | Irish café and bakery</title>
   <meta name="description" content="Cakes, tarts, cupcakes and éclairs from Queen of Tarts, an Irish café. Special orders, quotes and events welcome.">
   <link rel="icon" href="assets/images/q.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;family=Yeseva+One&amp;display=swap">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#b51b28">
+  <!-- Link previews. PLACEHOLDER: once the site has its domain, make og:image a full URL (https://...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Queen of Tarts">
+  <meta property="og:title" content="Queen of Tarts | Irish café and bakery">
+  <meta property="og:description" content="Cakes, tarts, cupcakes and éclairs from Queen of Tarts, an Irish café. Special orders, quotes and events welcome.">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <meta property="og:image:alt" content="The red Queen of Tarts shopfront in Docklands, Dublin">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/yeseva-one-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
 </head>
@@ -45,7 +54,7 @@
 
     <section class="card" aria-labelledby="intro-title">
       <div class="card__face intro">
-        <img src="assets/images/fruit-tart.webp" alt="Fresh fruit tart with berries, kiwi and mango on a white plate" width="1400" height="778" loading="lazy">
+        <img src="assets/images/fruit-tart.webp" srcset="assets/images/fruit-tart-640.webp 640w, assets/images/fruit-tart-900.webp 900w, assets/images/fruit-tart.webp 1400w" sizes="(min-width: 900px) 55vw, calc(100vw - 56px)" alt="Fresh fruit tart with berries, kiwi and mango on a white plate" width="1400" height="778" loading="lazy">
         <div class="intro__text">
           <h2 id="intro-title">The Queen of Hearts <span class="accent">loses her head over our tarts.</span> Everyone else keeps theirs.</h2>
           <span class="ornament" aria-hidden="true"></span>
@@ -74,7 +83,7 @@
               <span class="strip__label">Cupcakes</span>
             </button>
             <button type="button" role="tab" id="tab-eclairs" aria-controls="panel-eclairs" aria-selected="false" tabindex="-1" aria-label="Éclairs">
-              <img src="assets/images/eclair-selection.webp" alt="" width="900" height="988" loading="lazy">
+              <img src="assets/images/eclair-selection.webp" srcset="assets/images/eclair-selection-640.webp 640w, assets/images/eclair-selection.webp 900w" sizes="(min-width: 900px) 20vw, 45vw" alt="" width="900" height="988" loading="lazy">
               <span class="strip__label">Éclairs</span>
             </button>
           </div>
@@ -152,15 +161,15 @@
             <h2 id="counter-title">At the Queen’s counter</h2>
             <div class="frames">
               <figure>
-                <img src="assets/images/espresso.webp" alt="Espresso pouring into a white cup with the red crowned Q" width="896" height="1200" loading="lazy">
+                <img src="assets/images/espresso.webp" srcset="assets/images/espresso-640.webp 640w, assets/images/espresso.webp 896w" sizes="(min-width: 600px) 30vw, calc(100vw - 92px)" alt="Espresso pouring into a white cup with the red crowned Q" width="896" height="1200" loading="lazy">
                 <figcaption class="strip__label">Hot drinks</figcaption>
               </figure>
               <figure>
-                <img src="assets/images/pain-au-chocolat.webp" alt="Pain aux raisins and pain au chocolat on a wooden board" width="896" height="984" loading="lazy">
+                <img src="assets/images/pain-au-chocolat.webp" srcset="assets/images/pain-au-chocolat-640.webp 640w, assets/images/pain-au-chocolat.webp 896w" sizes="(min-width: 600px) 30vw, calc(100vw - 92px)" alt="Pain aux raisins and pain au chocolat on a wooden board" width="896" height="984" loading="lazy">
                 <figcaption class="strip__label">Pastries</figcaption>
               </figure>
               <figure>
-                <img src="assets/images/boxes.webp" alt="Red Queen of Tarts cake boxes with the crowned Q logo" width="896" height="1200" loading="lazy">
+                <img src="assets/images/boxes.webp" srcset="assets/images/boxes-640.webp 640w, assets/images/boxes.webp 896w" sizes="(min-width: 600px) 30vw, calc(100vw - 92px)" alt="Red Queen of Tarts cake boxes with the crowned Q logo" width="896" height="1200" loading="lazy">
                 <figcaption class="strip__label">Boxes to take away</figcaption>
               </figure>
             </div>
@@ -177,7 +186,7 @@
         <a class="button" href="contact.html">Find us</a>
       </div>
       <div class="banner__media">
-        <img src="assets/images/coffee-cup.webp" alt="Takeaway coffee with a red Queen of Tarts sleeve beside a heart-shaped jam biscuit" width="896" height="1200" loading="lazy">
+        <img src="assets/images/coffee-cup.webp" srcset="assets/images/coffee-cup-640.webp 640w, assets/images/coffee-cup.webp 896w" sizes="(min-width: 900px) min(280px, 20vw, 40vh), min(220px, 56vw)" alt="Takeaway coffee with a red Queen of Tarts sleeve beside a heart-shaped jam biscuit" width="896" height="1200" loading="lazy">
         <!-- PLACEHOLDER: social URLs. Put the real URL in href, then remove data-placeholder and title. -->
         <ul class="bubbles">
         <li><a class="bubble" href="#" data-placeholder title="Link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 1h10a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6Zm0 2a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4H7Zm5 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><circle cx="18" cy="6" r="1.4"/></svg>Instagram</a></li>

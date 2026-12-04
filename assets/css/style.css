@@ -1,5 +1,9 @@
 /* Queen of Tarts
    Palette: #B51B28 #6F0B13 #FFEBD6 #C4C4C4 #FFFFFF */
+
+/* Fonts served from the site (SIL Open Font License, see assets/fonts/OFL.txt). Latin subset */
+@font-face { font-family: Roboto; src: url("../fonts/roboto-latin.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Yeseva One"; src: url("../fonts/yeseva-one-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 :root {
   --red: #b51b28;
   --wine: #6f0b13;
