@@ -30,8 +30,7 @@ body {
   color: var(--ink);
   font: 400 1.0625rem/1.65 Roboto, Arial, sans-serif;
 }
-img, video { display: block; max-width: 100%; }
-img { height: auto; }
+img, video { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { color: var(--wine); font-family: "Yeseva One", Georgia, serif; font-weight: 400; line-height: 1.15; text-wrap: balance; }
 h1, h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
@@ -77,7 +76,7 @@ button { cursor: pointer; }
 .site-nav { position: absolute; inset: 100% 0 auto; display: none; background: var(--white); border-bottom: 1px solid var(--grey); }
 .site-nav.is-open { display: block; }
 .site-nav ul { margin: 0; padding: 8px var(--gutter) 20px; list-style: none; }
-.site-nav a { display: block; padding: 12px 0; color: var(--wine); font-weight: 500; text-decoration: none; }
+.site-nav a { display: block; padding: 12px 0; color: var(--wine); font-weight: 500; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
 .site-nav a:hover { color: var(--red); }
 .site-nav a[aria-current] { color: var(--red); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .45em; }
 
@@ -92,9 +91,9 @@ button { cursor: pointer; }
 .hero { position: relative; height: 100vh; height: 100svh; background: var(--wine); }
 /* Shade that keeps the white menu readable */
 .hero::after { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--header) * 1.7); background: linear-gradient(rgb(111 11 19 / .85), rgb(111 11 19 / .65) 50%, transparent); pointer-events: none; }
-.hero video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-.is-covered .hero__pause { visibility: hidden; }
+.hero video { width: 100%; height: 100%; object-fit: cover; }
 .hero__pause { position: absolute; right: calc(var(--gutter) + 24px); bottom: 64px; padding: 6px 18px; border: 0; border-radius: 999px; background: var(--white); color: var(--wine); font-size: .9375rem; }
+.is-covered .hero__pause { visibility: hidden; } /* would peek out beside the narrower cards */
 
 /* Home: cards */
 .stack { overflow-x: clip; }
@@ -118,11 +117,8 @@ button { cursor: pointer; }
 .intro__text p { max-width: 34ch; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
 .ornament { display: block; width: 150px; aspect-ratio: 431 / 86; background: var(--wine); opacity: .7; -webkit-mask: url("../images/ornament.png") center / contain no-repeat; mask: url("../images/ornament.png") center / contain no-repeat; }
 
-/* Home: products */
-.showcase { display: grid; align-content: center; }
-/* Red cards: same red rim around the beige box on every side */
+/* Home: red cards (Products, At the Queen's counter), same red rim on every side */
 .showcase.card__face { padding: 20px; }
-.showcase__inner { display: grid; gap: 20px; }
 /* "Products ______": the rule runs from the word to the edge, on its baseline */
 .showcase h2 { display: flex; align-items: baseline; gap: 12px; font-size: 1.75rem; line-height: 1; }
 .showcase h2::after { content: ""; flex: 1; border-bottom: 2px solid var(--beige-dark); }
@@ -137,12 +133,13 @@ button { cursor: pointer; }
 
 .strip__label { position: absolute; right: 10px; bottom: 10px; padding: 6px 16px; border: 2px solid var(--white); border-radius: 999px; background: var(--wine); color: var(--white); font-weight: 500; transition: background-color .2s; }
 .strip button:hover .strip__label { background: var(--red); }
-.strip [aria-selected="true"] .strip__label { border-color: var(--wine); background: var(--cream); color: var(--wine); }
+.strip [aria-selected="true"] { border-color: var(--wine); }
 .strip :focus-visible { outline-color: var(--white); box-shadow: 0 0 0 8px var(--wine); }
 
 .frames { display: grid; gap: 12px; }
 .frames figure { position: relative; margin: 0; }
 .frames img { width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; object-fit: cover; }
+.frames figure:first-child img { object-position: 50% 80%; } /* the Q on the espresso cup */
 .strip button, .frames img { border: 2px solid var(--white); transition: border-color .2s; }
 .strip button:hover, .frames img:hover { border-color: var(--wine); }
 
@@ -150,11 +147,11 @@ button { cursor: pointer; }
 .contact { display: grid; align-content: center; gap: 28px; }
 /* Text sits under the queen, flush with her right edge */
 .contact__text { display: grid; align-content: start; justify-items: end; justify-self: center; width: fit-content; gap: 14px; text-align: right; }
-.form__title { margin-bottom: 4px; font-size: clamp(1.5rem, 2.6vw, 2.1rem); text-align: left; }
+.form__title { margin-bottom: 4px; font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
 .accent { color: var(--red); }
 .contact__text h1, .contact__text h2 { font-size: 1.375rem; }
 .contact__lead { max-width: 30ch; color: var(--wine); font-size: .9375rem; line-height: 1.4; }
-.contact__text img { width: auto; height: 360px; margin-block: 8px 12px; }
+.contact__text img { width: auto; height: 360px; margin-block: 8px 12px; object-fit: contain; align-self: center; }
 .form { display: grid; gap: 14px; }
 .field { display: grid; gap: 4px; min-width: 0; }
 .field label { color: var(--wine); font-size: .9375rem; font-weight: 500; }
@@ -217,7 +214,7 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
 .privacy h2 { margin-bottom: 4px; font-size: 1.5rem; }
 .privacy p { margin-bottom: 16px; font-size: .9375rem; }
 .privacy strong { color: var(--wine); }
-.privacy__updated { color: var(--wine); font-size: .8125rem !important; }
+.privacy .privacy__updated { color: var(--wine); font-size: .8125rem; }
 .privacy form { position: sticky; bottom: 0; padding-top: 4px; background: var(--white); }
 
 /* Inner pages */
@@ -232,10 +229,10 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
 .split { display: grid; gap: 24px; align-items: center; }
 .split > img { width: 100%; border-radius: var(--radius); object-fit: cover; }
 .split--photo > img { aspect-ratio: 4 / 3; }
-.page__intro--box { padding: clamp(20px, 4vw, 40px); border-radius: var(--radius); background: var(--beige); }
+.page__intro--box { padding: clamp(20px, 4vw, 40px) clamp(28px, 6vw, 64px); border-radius: var(--radius); background: var(--beige); }
 .split--bio { align-items: start; }
-.split--bio > img { max-width: 520px; }
-.split--bio .split__text p { max-width: 62ch; }
+.split--bio > img { max-width: 546px; } /* the photo carries its own thin red outline */
+.split--bio .split__text p { max-width: 62ch; text-align: justify; hyphens: auto; }
 .split--box { padding: clamp(20px, 4vw, 48px); border-radius: var(--radius); background: var(--beige); }
 .split__text { display: grid; gap: 16px; justify-items: start; }
 .split__text h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
@@ -258,15 +255,12 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
   /* Queen and her caption come after the form: text on her left, centred on her */
   .contact__text { order: 2; grid-template-columns: auto auto; grid-template-areas: "title img" "lead img"; align-content: center; column-gap: 20px; row-gap: 6px; }
   .contact__text h1, .contact__text h2 { grid-area: title; align-self: end; }
-  .contact__lead { grid-area: lead; align-self: start; max-width: 16ch; }
+  .contact__lead { grid-area: lead; align-self: start; max-width: 30ch; }
   .contact__text img { grid-area: img; height: 240px; margin: 0; }
   /* About: centred, text justified */
   .split--bio { justify-items: center; text-align: center; }
   .split--bio .split__text { justify-items: center; }
-  .split--bio .split__text p { text-align: justify; hyphens: auto; }
   .wide-only { display: none; }
-  /* Home form: more room from the card edges */
-  .home .contact.card__face { padding-inline: 40px; }
   .showcase__copy .button { align-self: center; }
   /* Final banner: cup first, then the message */
   .banner__media { order: -1; }
@@ -274,6 +268,9 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
 }
 
 @media (min-width: 600px) {
+  /* Tablets: four products in a row, so the cards keep the site's proportions */
+  .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .intro > img { width: min(100%, 560px); }
   .frames { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .frames img { aspect-ratio: 3 / 4; }
   .form { grid-template-columns: 1fr 1fr; }
@@ -295,15 +292,15 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
   .site-nav { position: static; display: block; border: 0; background: none; }
   .site-nav ul { display: flex; gap: clamp(20px, 3vw, 40px); padding: 0; }
 
-  .card__face { min-height: calc(100vh - var(--header) - 48px); }
+  /* Fill the screen on laptops, but not on tall portrait tablets */
+  .card__face { min-height: min(calc(100vh - var(--header) - 48px), 62vw); padding-block: 28px; }
   /* Home cards a little narrower than the page, about 5% in from each side */
   .card { padding-inline: calc(var(--gutter) + 4.5vw); }
   /* Photo about as tall as the text beside it */
   .intro { grid-template-columns: minmax(0, 720px) minmax(0, 400px); gap: clamp(16px, 2.5vw, 40px); }
-  .intro > img { width: 100%; max-width: none; }
   .split--bio { grid-template-columns: 5fr 6fr; }
   .split--bio > img { position: sticky; top: calc(var(--header) + 32px); }
-  .intro.card__face { min-height: calc((100vh - var(--header)) * .72); padding-block: 28px; }
+  .intro.card__face { min-height: min(calc((100vh - var(--header)) * .72), 48vw); }
   .frames { gap: 20px; }
   .intro__text { justify-items: start; text-align: left; }
   .showcase__copy { flex-direction: row; align-items: center; justify-content: flex-end; gap: 24px; text-align: right; }
@@ -312,8 +309,8 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
   /* Strip height follows the window so the whole card fits on screen */
   .showcase__box > * { width: min(100%, calc(2.5 * clamp(280px, 100vh - var(--header) - 330px, 620px) + 20px)); justify-self: center; }
   .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-  .contact { grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
-  .contact.card__face { padding-block: 28px; }
+  /* Queen and form as one block, centred: same space on both sides */
+  .contact { grid-template-columns: auto minmax(0, 620px); justify-content: center; gap: clamp(40px, 5vw, 72px); align-items: center; }
   .contact__text img { height: clamp(312px, calc((100vh - var(--header) - 400px) * 1.2), 504px); }
   /* Cup on the left, message on the right */
   .banner { grid-template-columns: 1fr 1fr; grid-template-areas: "media text"; align-items: center; padding-block: 64px 24px; text-align: left; }
