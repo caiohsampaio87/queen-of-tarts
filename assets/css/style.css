@@ -156,7 +156,11 @@ button { cursor: pointer; }
 .field { display: grid; gap: 4px; min-width: 0; }
 .field label { color: var(--wine); font-size: .9375rem; font-weight: 500; }
 .field input, .field select, .field textarea { width: 100%; min-height: 46px; padding: 9px 12px; border: 1px solid var(--wine); border-radius: 10px; background: var(--white); }
+.field input, .field select { height: 48px; } /* one height for every kind of field */
 .field textarea { min-height: 96px; resize: vertical; }
+/* iPhone Safari keeps date fields at their own size: make them shrink and match the others */
+.field input[type="date"] { display: block; min-width: 0; -webkit-appearance: none; appearance: none; }
+.field input::-webkit-date-and-time-value { margin: 0; text-align: left; }
 .form__status { color: var(--wine); font-weight: 500; }
 .form__status:empty { display: none; }
 .form .button { justify-self: start; }
@@ -250,13 +254,22 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
   .strip__label { right: 6px; bottom: 6px; padding: 4px 10px; font-size: .875rem; }
 }
 
-/* Phones and small tablets */
-@media (max-width: 899px) {
+/* Phones: the queen first, as large as the screen allows, her caption under her, then the form */
+@media (max-width: 599px) {
+  .contact__text img { width: min(100%, 300px); height: auto; }
+}
+
+/* Small tablets */
+@media (min-width: 600px) and (max-width: 899px) {
   /* Queen and her caption come after the form: text on her left, centred on her */
   .contact__text { order: 2; grid-template-columns: auto auto; grid-template-areas: "title img" "lead img"; align-content: center; column-gap: 20px; row-gap: 6px; }
   .contact__text h1, .contact__text h2 { grid-area: title; align-self: end; }
   .contact__lead { grid-area: lead; align-self: start; max-width: 30ch; }
   .contact__text img { grid-area: img; height: 240px; margin: 0; }
+}
+
+/* Phones and small tablets */
+@media (max-width: 899px) {
   /* About: centred, text justified */
   .split--bio { justify-items: center; text-align: center; }
   .split--bio .split__text { justify-items: center; }
