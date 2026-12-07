@@ -4,6 +4,8 @@ Website for Queen of Tarts, an Irish café and bakery in Docklands, Dublin.
 
 It is a static site: plain HTML, one CSS file and one JavaScript file. There is no framework, no library and no build step. What is in this repository is exactly what gets published.
 
+Built with the help of [Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant.
+
 ## Pages
 
 | File | Page |
@@ -54,7 +56,8 @@ The site is published by Cloudflare Pages, connected to this repository. Every p
 
 **Video.**
 - `hero.mp4` (1920×1080) is the desktop video.
-- `hero-mobile.mp4` is a vertical crop for portrait screens.
+- `hero-phone.mp4` (1280×720) is the same video, lighter, for phones, where the video is cut short so the first card shows down to its ornament.
+- `hero-mobile.mp4` is a vertical crop for portrait tablets.
 - `hero-poster.webp` shows while the video loads.
 - The page picks the video with the `media` attribute on `<source>`.
 

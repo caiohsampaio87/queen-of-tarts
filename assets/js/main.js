@@ -33,6 +33,25 @@
     addEventListener('scroll', setHeader, { passive: true });
     addEventListener('resize', setHeader);
     setHeader();
+
+    /* Phones: the video is as tall as it can be with the first card still showing down to its ornament */
+    const phone = matchMedia('(max-width: 599px)');
+    const ornament = $('.intro .ornament');
+    let width = 0;
+    const fitHero = () => {
+      hero.style.removeProperty('height');
+      if (phone.matches && ornament) {
+        const below = ornament.getBoundingClientRect().bottom - hero.getBoundingClientRect().bottom;
+        hero.style.height = `max(${header.offsetHeight + 100}px, calc(100svh - ${Math.ceil(below) + 12}px))`;
+      }
+      setHeader();
+    };
+    // Only when the width changes: phones also resize as their browser bars slide in and out
+    addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; fitHero(); } });
+    phone.addEventListener('change', fitHero);
+    document.fonts.ready.then(fitHero); // the heading's line count settles once its font is in
+    width = innerWidth;
+    fitHero();
   }
 
   /* Footer year */
