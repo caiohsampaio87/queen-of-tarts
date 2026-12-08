@@ -34,15 +34,22 @@
     addEventListener('resize', setHeader);
     setHeader();
 
-    /* Phones: the video is as tall as it can be with the first card still showing down to its ornament */
+    /* Phones: the video window is 50% taller, centered, while keeping the first card in view */
     const phone = matchMedia('(max-width: 599px)');
+    const intro = $('.intro');
     const ornament = $('.intro .ornament');
+    const photo = $('.intro > img');
     let width = 0;
     const fitHero = () => {
       hero.style.removeProperty('height');
-      if (phone.matches && ornament) {
-        const below = ornament.getBoundingClientRect().bottom - hero.getBoundingClientRect().bottom;
-        hero.style.height = `max(${header.offsetHeight + 100}px, calc(100svh - ${Math.ceil(below) + 12}px))`;
+      if (phone.matches && ornament && photo) {
+        const introGap = parseFloat(getComputedStyle(intro).rowGap);
+        // Account for the photo moved below the ornament so the hero keeps its previous fit.
+        const below = ornament.getBoundingClientRect().bottom - hero.getBoundingClientRect().bottom
+          + photo.getBoundingClientRect().height + introGap;
+        const clearance = Math.ceil(below) + 12;
+        const minHeight = Math.ceil((header.offsetHeight + 100) * 1.5);
+        hero.style.height = `max(${minHeight}px, calc(150svh - ${Math.ceil(clearance * 1.5)}px))`;
       }
       setHeader();
     };

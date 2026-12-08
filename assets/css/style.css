@@ -53,12 +53,13 @@ button { cursor: pointer; }
 
 .button {
   display: inline-block;
-  padding: 12px 28px;
+  padding: 10px 24px;
   border: 2px solid var(--red);
   border-radius: 999px;
   background: var(--red);
   color: var(--white);
   font-weight: 500;
+  font-size: .9375rem;
   line-height: 1.4;
   text-decoration: none;
   transition: background-color .2s, border-color .2s;
@@ -95,12 +96,11 @@ button { cursor: pointer; }
 /* Shade that keeps the white menu readable */
 .hero::after { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--header) * 1.7); background: linear-gradient(rgb(111 11 19 / .85), rgb(111 11 19 / .65) 50%, transparent); pointer-events: none; }
 .hero video { width: 100%; height: 100%; object-fit: cover; }
-/* Phones: a short, wide window on the landscape video, so less of its sides is cut and the first
-   card shows down to its ornament. main.js sets the exact height; this is a close estimate until then */
+/* Phones: a taller window on the landscape video; main.js calculates the exact height */
 @media (max-width: 599px) {
-  .hero { height: max(calc(var(--header) + 100px), calc(100vh - 61vw - 290px)); height: max(calc(var(--header) + 100px), calc(100svh - 61vw - 290px)); }
+  .hero { height: max(258px, calc(150vh - 91.5vw - 435px)); height: max(258px, calc(150svh - 91.5vw - 435px)); }
+  .hero video { object-position: center; }
   .hero__pause { right: var(--gutter); bottom: 12px; }
-  .intro { gap: 16px; }
 }
 .hero__pause { position: absolute; right: calc(var(--gutter) + 24px); bottom: 64px; padding: 6px 18px; border: 0; border-radius: 999px; background: var(--white); color: var(--wine); font-size: .9375rem; }
 .is-covered .hero__pause { visibility: hidden; } /* would peek out beside the narrower cards */
@@ -123,6 +123,7 @@ button { cursor: pointer; }
   mask-composite: intersect;
 }
 .intro__text { display: grid; gap: 18px; justify-items: center; text-align: center; }
+.intro__story { width: fit-content; justify-self: center; white-space: nowrap; }
 .intro__text p { max-width: 34ch; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
 .ornament { display: block; width: 150px; aspect-ratio: 431 / 86; background: var(--wine); opacity: .7; -webkit-mask: url("../images/ornament.png") center / contain no-repeat; mask: url("../images/ornament.png") center / contain no-repeat; }
 
@@ -140,8 +141,8 @@ button { cursor: pointer; }
 .strip button > img { width: 100%; height: 100%; object-fit: cover; }
 #tab-cakes img { transform: scale(1.35); transform-origin: 50% 54%; }
 
-.strip__label { position: absolute; right: 10px; bottom: 10px; padding: 6px 16px; border: 2px solid var(--white); border-radius: 999px; background: var(--wine); color: var(--white); font-weight: 500; transition: background-color .2s; }
-.strip button:hover .strip__label { background: var(--red); }
+.strip__label { position: absolute; right: 10px; bottom: 10px; padding: 4px 12px; border: 2px solid var(--white); border-radius: 999px; background: var(--wine); color: var(--white); font-size: .875rem; font-weight: 500; transition: background-color .2s; }
+.strip button:hover .strip__label, .frames figure:hover .strip__label { background: var(--red); }
 .strip [aria-selected="true"] { border-color: var(--wine); }
 .strip :focus-visible { outline-color: var(--white); box-shadow: 0 0 0 8px var(--wine); }
 
@@ -171,7 +172,7 @@ button { cursor: pointer; }
 .field input::-webkit-date-and-time-value { margin: 0; text-align: left; }
 .form__status { color: var(--wine); font-weight: 500; }
 .form__status:empty { display: none; }
-.form .button { justify-self: start; }
+.form .button { justify-self: start; white-space: nowrap; }
 .form .button[aria-disabled] { background: var(--wine); cursor: progress; }
 
 /* Home: social banner */
@@ -182,7 +183,7 @@ button { cursor: pointer; }
 /* "Find us": outlined like "Rise to the top", fills like the social bubbles on hover */
 .banner__text .button--ghost:hover, .banner__text .button--ghost:active { background: var(--wine); border-color: var(--wine); color: var(--white); }
 .banner__text { display: grid; gap: 12px; justify-items: center; max-width: 34rem; }
-.banner__text .button { margin-top: 20px; }
+.banner__text .button { margin-top: 20px; padding: 12px 28px; font-size: 1.0625rem; }
 .banner__media { position: relative; width: min(264px, 66vw); margin-block: 96px 16px; }
 .banner__media > img {
   width: 100%;
@@ -255,12 +256,22 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
 @media (max-width: 379px) {
   .bubble { gap: 6px; padding: 8px 10px; font-size: .875rem; }
   .bubble svg { width: 20px; height: 20px; }
-  .strip__label { right: 6px; bottom: 6px; padding: 4px 10px; font-size: .875rem; }
+  .strip__label { right: 6px; bottom: 6px; }
 }
 
 /* Phones: the queen first, as large as the screen allows, her caption under her, then the form */
 @media (max-width: 599px) {
-  .contact__text img { width: min(100%, 300px); height: auto; }
+  .intro { gap: 8px; }
+  .intro__text { order: -1; }
+  .intro__story { z-index: 1; justify-self: center; margin-top: -16px; }
+  .strip { grid-template-columns: 1fr; }
+  .strip button { aspect-ratio: 4 / 3; }
+  #tab-cakes img, #tab-cupcakes img { object-fit: cover; transform: none; }
+  #tab-cupcakes img { object-position: center 25%; }
+  .contact__text { gap: 6px; }
+  .contact__text img { width: min(100%, 300px); height: auto; justify-self: center; }
+  .contact__text h2, .contact__lead { position: relative; top: -8px; right: 16px; }
+  .catalogue { grid-template-columns: 1fr; }
 }
 
 /* Small tablets */
@@ -270,6 +281,8 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
   .contact__text h1, .contact__text h2 { grid-area: title; align-self: end; }
   .contact__lead { grid-area: lead; align-self: start; max-width: 30ch; }
   .contact__text img { grid-area: img; height: 240px; margin: 0; }
+  .intro > img { order: -1; }
+  .intro__story { margin-top: -18px; }
 }
 
 /* Phones and small tablets */
@@ -319,8 +332,15 @@ li:nth-child(3) > .bubble::after { left: 20px; border-width: 18px 18px 0 0; }
   .site-header__inner { padding-inline: var(--card-inset); }
   .banner__top { left: var(--card-inset); }
   /* Photo about as tall as the text beside it */
-  .intro { grid-template-columns: minmax(0, 720px) minmax(0, 400px); gap: clamp(16px, 2.5vw, 40px); }
-  .intro > img { width: 100%; } /* the whole column, not the tablet's 560px */
+  .intro {
+    grid-template-columns: minmax(0, 720px) minmax(0, 400px);
+    grid-template-areas: "photo text" "photo story";
+    column-gap: clamp(16px, 2.5vw, 40px);
+    row-gap: 18px;
+  }
+  .intro > img { grid-area: photo; width: 100%; } /* the whole column, not the tablet's 560px */
+  .intro__text { grid-area: text; align-self: end; }
+  .intro__story { grid-area: story; justify-self: start; }
   .split--bio { grid-template-columns: 5fr 6fr; }
   .split--bio > img { position: sticky; top: calc(var(--header) + 32px); }
   .intro.card__face { min-height: min(calc((100vh - var(--header)) * .72), 48vw); }
